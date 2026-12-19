@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROJECT 026 — Classified Mission</title>
+<style>
+:root{--bg:#fff8f6;--panel:#fffdfc;--line:#f0d9d8;--ink:#4a2935;--muted:#987b83;--red:#b94f69;--green:#56836d;--gold:#c18a69}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#f9e1e4 0,transparent 38%),radial-gradient(ellipse at 90% 15%,#f8e9df 0,transparent 34%),var(--bg);color:var(--ink);font:16px/1.7 Georgia,'Times New Roman',serif;min-height:100vh}
+main{max-width:760px;margin:auto;padding:28px 18px 64px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:16px}
+.eyebrow{font:800 10px/1.4 system-ui,sans-serif;letter-spacing:.2em;color:var(--red)}.status{font:700 10px system-ui,sans-serif;letter-spacing:.1em;color:#8b5364;border:1px solid #e6bdc6;background:#fff4f5;padding:6px 10px;border-radius:30px}
+h1{font-size:clamp(34px,8vw,58px);line-height:1.02;letter-spacing:-.045em;margin:30px 0 10px;font-weight:500}h1 span{color:var(--red);font-style:italic}
+.sub{color:var(--muted);max-width:580px}.panel{background:rgba(255,253,252,.88);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:20px;box-shadow:0 14px 45px #8d536018}
+.meta{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font:11px system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase}
+h2{font-size:24px;font-weight:500;margin:12px 0 8px}.prompt{font-size:17px;white-space:pre-line}.code{font:700 24px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.14em;background:#fff4f3;border:1px dashed #dfb7bd;color:#8f4059;padding:14px;border-radius:11px;text-align:center;margin:18px 0;overflow-wrap:anywhere}
+label{display:block;color:var(--muted);font:12px system-ui,sans-serif;margin:18px 0 7px}input{width:100%;padding:14px 13px;border-radius:9px;border:1px solid #e4c9cb;background:#fff;color:var(--ink);font:16px system-ui,sans-serif;outline:none}input:focus{border-color:var(--red);box-shadow:0 0 0 3px #b94f6915}
+button{cursor:pointer;border:0;border-radius:30px;padding:13px 18px;font:700 12px system-ui,sans-serif;letter-spacing:.08em}.primary{background:linear-gradient(110deg,#b94f69,#cf7b83);color:#fff;margin-top:12px;width:100%;box-shadow:0 7px 18px #b94f6928}.secondary{background:#fff5f4;color:#8b5364;border:1px solid #e9cbd0;margin-top:10px}.hint{color:#a16c43;font:14px system-ui,sans-serif;margin-top:12px;min-height:22px}.feedback{margin-top:12px;font:14px system-ui,sans-serif;min-height:22px}.good{color:var(--green)}.bad{color:#b94f69}
+.progress{height:5px;background:#f3e1e1;border-radius:9px;overflow:hidden;margin:18px 0 5px}.bar{height:100%;width:0;background:linear-gradient(90deg,#c45d76,#e2a3a5);transition:width .3s}.small{font:12px/1.6 system-ui,sans-serif;color:var(--muted)}.hidden{display:none}.seal{border:1px solid #dbaeb8;background:linear-gradient(145deg,#fff8f6,#fcebed);padding:24px;text-align:center;margin-top:18px;border-radius:14px}.seal strong{display:block;font-size:clamp(24px,6vw,38px);letter-spacing:.02em;font-weight:500;color:#8f4059}.foot{margin-top:24px;color:#b28c94;font:11px system-ui,sans-serif;text-align:center;letter-spacing:.12em}
+.panel:before{content:'♡';display:block;color:#d99aa6;font:20px Georgia,serif;text-align:right;margin-bottom:-8px}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><div class="eyebrow">A LITTLE MYSTERY · FILE 026</div><div class="status">♡ JUST FOR YOU</div></div>
+  <h1>PROJECT <span>026</span></h1>
+  <p class="sub">A little mystery, made with love. Follow the clues, solve each puzzle, and uncover where your anniversary evening will take you.</p>
+  <div class="panel" id="intro">
+    <div class="meta"><span>Clearance: Agent only</span><span>Difficulty: Medium</span><span>Estimated: 2–3 hours</span></div>
+    <h2>A note before you begin</h2>
+    <p class="prompt">Your adventure begins here. Six little challenges stand between you and your surprise. Each answer gives you the key to the next. Take your time — there is no rush, just a destination waiting at the end.</p>
+    <p class="small">Rules: answers are not case-sensitive. Spaces and punctuation do not matter. You may request one hint per file.</p>
+    <button class="primary" onclick="startMission()">BEGIN THE ADVENTURE</button>
+  </div>
+  <div class="panel hidden" id="game">
+    <div class="meta"><span id="stageLabel">FILE 01 / 06</span><span id="stageType">DECODING</span></div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="small" id="progressText">0 of 6 files cleared</div>
+    <h2 id="title"></h2>
+    <p class="prompt" id="prompt"></p>
+    <div class="code" id="cipher"></div>
+    <p class="prompt" id="extra"></p>
+    <label for="answer">ENTER YOUR ANSWER TO UNLOCK THE NEXT FILE</label>
+    <input id="answer" autocomplete="off" autocapitalize="characters" placeholder="Your answer">
+    <button class="primary" onclick="checkAnswer()">SUBMIT ANSWER</button>
+    <button class="secondary" onclick="showHint()">REQUEST HINT</button>
+    <div class="hint" id="hint"></div><div class="feedback" id="feedback" aria-live="polite"></div>
+  </div>
+  <div class="panel hidden" id="finish">
+    <div class="eyebrow">EVERY CLUE SOLVED</div><h2>A SURPRISE AWAITS</h2>
+    <p class="prompt">You found your way. Now all that is left is to meet me at:</p>
+    <div class="seal"><span class="eyebrow">FINAL DESTINATION</span><strong>HILTON GARDEN INN</strong><strong>MUMBAI</strong><p>OUR DATE · 6:30 PM</p></div>
+    <p class="prompt">Get dressed up, arrive by 6:30 PM, and let the evening unfold.</p>
+    <p class="small">Happy anniversary. ❤️</p>
+  </div>
+  <div class="foot">MADE WITH LOVE · HAPPY ANNIVERSARY ♡</div>
+</main>
+<script>
+const files = [
+ {type:"FILE 01 · NUMBER CIPHER",title:"Establish the access key",prompt:"Every letter has a number. A = 1, B = 2, C = 3, and so on. Decode the sequence. Keep the answer — it tells you what kind of place this mission concerns.",cipher:"8 · 15 · 20 · 5 · 12",extra:"Enter the decoded word.",answer:"HOTEL",hint:"The first letter is the eighth letter of the alphabet."},
+ {type:"FILE 02 · SHIFT CIPHER",title:"Use the first key",prompt:"Your first answer contains the key. Count its letters. The message below has been shifted FORWARD by that many places in the alphabet. Move every letter BACK by the same number to read it.",cipher:"MGXJKT",extra:"What word do you get?",answer:"GARDEN",hint:"HOTEL has five letters. Move M back five places to get H."},
+ {type:"FILE 03 · SHIFT CIPHER",title:"A place to rest",prompt:"The word you just uncovered is your next key. Count its letters, then move each letter in this encrypted message BACK by that number.",cipher:"OTT",extra:"Enter the decoded word.",answer:"INN",hint:"GARDEN has six letters. O moved back six places becomes I."},
+ {type:"FILE 04 · CITY FILE",title:"Narrow down the location",prompt:"Use the number of letters in your last answer as the shift. Move each letter in the code BACK by that number. The result is the city you need.",cipher:"PXPEDL",extra:"Enter the city.",answer:"MUMBAI",hint:"INN has three letters. P moved back three places becomes M."},
+ {type:"FILE 05 · IDENTITY CHECK",title:"Identify the name",prompt:"The city is now confirmed. Use its number of letters as your cipher key. Move each letter BACK by that number.",cipher:"NORZUT",extra:"Enter the decoded name.",answer:"HILTON",hint:"MUMBAI has six letters. N moved back six places becomes H."},
+ {type:"FILE 06 · FINAL COORDINATES",title:"Assemble the destination",prompt:"You have uncovered three pieces of the destination. Put them together in the correct order: the name from File 05, the place from File 02, and the type of property from File 03. Then append the city from File 04.",cipher:"HILTON  +  GARDEN  +  INN  +  MUMBAI",extra:"Enter the complete destination. (You can use spaces or no spaces.)",answer:"HILTON GARDEN INN MUMBAI",hint:"You already solved every part. Assemble the four answers in the order shown."}
+];
+let current=0, started=false, hintsUsed={};
+function startMission(){document.getElementById('intro').classList.add('hidden');document.getElementById('game').classList.remove('hidden');started=true;render()}
+function render(){const f=files[current];document.getElementById('stageLabel').textContent=`${f.type} · ${current+1} / ${files.length}`;document.getElementById('stageType').textContent=`CLEARANCE ${String(current+1).padStart(2,'0')}`;document.getElementById('title').textContent=f.title;document.getElementById('prompt').textContent=f.prompt;document.getElementById('cipher').textContent=f.cipher;document.getElementById('extra').textContent=f.extra;document.getElementById('answer').value='';document.getElementById('hint').textContent='';document.getElementById('feedback').textContent='';document.getElementById('bar').style.width=(current/files.length*100)+'%';document.getElementById('progressText').textContent=`${current} of ${files.length} files cleared`;document.getElementById('answer').focus()}
+function normal(s){return s.toUpperCase().replace(/[^A-Z0-9]/g,'')}
+function checkAnswer(){const v=normal(document.getElementById('answer').value);const f=files[current];if(v===normal(f.answer)){current++;if(current===files.length){document.getElementById('game').classList.add('hidden');document.getElementById('finish').classList.remove('hidden')}else{document.getElementById('feedback').textContent='ACCESS GRANTED. Next file decrypted.';document.getElementById('feedback').className='feedback good';setTimeout(render,850)}}else{document.getElementById('feedback').textContent='ACCESS DENIED. Recheck the key and try again.';document.getElementById('feedback').className='feedback bad'}}
+function showHint(){const f=files[current];if(hintsUsed[current]){document.getElementById('hint').textContent='Hint already used for this file. Take another look at the instructions.';return}hintsUsed[current]=true;document.getElementById('hint').textContent='HINT: '+f.hint}
+document.getElementById('answer').addEventListener('keydown',e=>{if(e.key==='Enter')checkAnswer()});
+</script>
+</body>
+</html>
